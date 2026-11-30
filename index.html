@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guías de la Feria MIA 2026</title>
+<meta name="description" content="Elige quién eres y sigue los pasos, con videos cortos, para usar la boletería de la Feria MIA 2026.">
+<meta property="og:title" content="Guías de la Feria MIA 2026">
+<meta property="og:description" content="Pasos sencillos y videos cortos para usar la boletería de la feria.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=Instrument+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Identidad Crezcamos. Un solo tema claro. */
+:root{
+  --verde-impulso:#1DD982;      /* fondos sólidos principales */
+  --verde-crecimiento:#1BB26C;  /* solo títulos grandes */
+  --verde-frescura:#50EAA2;     /* apoyo, junto al blanco */
+  --azul:#00306E;               /* texto, enlaces y botones */
+  --blanco:#FFFFFF;             /* fondo y tarjetas */
+  --font-title:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:only light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blanco);color:var(--azul);font:400 1.125rem/1.55 var(--font-body);font-synthesis:none}
+a{color:var(--azul)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+h1,h2,h3{line-height:1.2;text-wrap:balance;overflow-wrap:break-word}
+h1{font-family:var(--font-title);font-weight:500;color:var(--verde-crecimiento)}
+h2,h3{font-family:var(--font-body);font-weight:700}
+h1:focus{outline:none}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding-left:20px;padding-right:20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--blanco);padding:14px 18px;z-index:2}
+.skip:focus{left:8px;top:8px}
+
+/* Encabezado: solo el nombre «crezcamos»; espacio libre alrededor mayor que la altura de la letra */
+header.top{background:var(--blanco)}
+
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:24px 32px;padding-top:28px;padding-bottom:28px;text-decoration:none;color:var(--azul)}
+.brand img{display:block;flex:none;width:auto;height:26px}
+.brand span{min-width:0}
+.brand b{display:block;font:500 1.35rem/1.2 var(--font-title)}
+.brand small{display:block;margin-top:4px;font-size:.95rem;line-height:1.35}
+.searchband{background:var(--verde-impulso);padding:24px 0}
+.search{display:block;margin:0;width:100%;min-height:56px;padding:12px 16px;border:2px solid var(--azul);border-radius:14px;background:var(--blanco);color:var(--azul);font:inherit}
+.search::placeholder{color:var(--azul);opacity:.8}
+
+main.wrap{padding-top:24px;padding-bottom:48px}
+main h1:first-child{margin-top:0}
+main h1{display:flex;align-items:center;gap:16px;font-size:clamp(2rem,8vw,2.75rem);margin:0 0 8px}
+.lead{margin:0 0 24px}
+.back{display:inline-flex;align-items:center;min-height:48px;margin:-8px 0 8px;font:500 1.0625rem var(--font-title);text-decoration:none}
+
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;align-items:stretch;gap:16px}
+.list li{display:flex;min-width:0}
+.card{flex:1;min-width:0;display:flex;align-items:center;gap:16px;background:var(--blanco);border:2px solid var(--verde-frescura);border-radius:18px;padding:20px;color:var(--azul);text-decoration:none;transition:border-color .18s ease-out}
+.card:hover{border-color:var(--azul)}
+.card>div,.card>strong{flex:1;min-width:0}
+.card::after{content:"›";flex:none;width:12px;text-align:right;font-size:2rem;line-height:1}
+.card strong{display:block;font:500 1.3rem/1.3 var(--font-title)}
+.card span.sub{display:block;margin-top:4px;font-size:1.0625rem}
+.icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--verde-frescura);color:var(--azul)}
+.icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.group{margin:34px 0 12px;font-size:1.25rem}
+
+/* Pasos numerados unidos por una línea */
+.steps{list-style:none;margin:28px 0 0;padding:0}
+.step{position:relative;padding:0 0 36px 62px}
+.step::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:4px;background:var(--verde-frescura)}
+.step:last-child{padding-bottom:0}
+.step:last-child::before{display:none}
+.num{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--verde-impulso);color:var(--azul);font:500 1.35rem var(--font-title)}
+.step h2{margin:0;padding-top:9px;font-size:1.3rem}
+.step .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.step p{margin:10px 0 0;overflow-wrap:anywhere}
+.video{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:16px;padding:12px 18px;border-radius:14px;background:var(--azul);color:var(--blanco);font:500 1.125rem var(--font-title);text-align:center;text-decoration:none}
+.video small{font:400 .95rem var(--font-body)}
+.hint{margin:8px 0 0;font-size:1rem}
+.next{margin-top:44px;padding-top:24px;border-top:4px solid var(--verde-impulso)}
+.next h2{margin:0 0 14px;font-size:1.5rem}
+.empty{background:var(--blanco);border:2px dashed var(--verde-frescura);border-radius:18px;padding:22px}
+
+footer{border-top:2px solid var(--verde-frescura);padding:22px 0 40px;font-size:1rem}
+@media (max-width:480px){ .brand small{font-size:.875rem} }
+@media (min-width:700px){ .profiles{grid-template-columns:repeat(2,minmax(0,1fr))} .video{display:inline-flex;min-width:300px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido" id="skip">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTQzLjQ3IC05OTguNTYgMjk1LjcyIDI5LjI4Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjU3NC4xMzgxLC0yMTQ5LjI0NzEpIj48cGF0aCBkPSJtIDAsMCBjIC0xLjgzMywwLjkxNyAtMy4yOTIsMi4yMTYgLTQuMzc1LDMuODk2IC0xLjA4NCwxLjY4MSAtMS42MjYsMy42MDUgLTEuNjI2LDUuNzcyIDAsMi4xNjcgMC41MjcsNC4wODQgMS41ODQsNS43NTEgMS4wNTUsMS42NjcgMi41LDIuOTQ0IDQuMzM0LDMuODM0IDEuODMzLDAuODg5IDMuODYxLDEuMzMzIDYuMDgzLDEuMzMzIDIuNTU2LDAgNC44MzQsLTAuNTgzIDYuODM1LC0xLjc1IDIsLTEuMTY3IDMuNDQ0LC0yLjczNiA0LjMzNCwtNC43MDkgbCAtNi4zNzYsLTIuMjkyIGMgLTAuNDE3LDAuOTQ0IC0xLjA1NiwxLjcxNiAtMS45MTcsMi4zMTMgLTAuODYxLDAuNTk3IC0xLjgzNCwwLjg5NiAtMi45MTcsMC44OTYgLTEuNSwwIC0yLjczNywtMC41MjggLTMuNzA5LC0xLjU4MyBDIDEuMjc3LDEyLjQwNCAwLjc5MiwxMS4wOTkgMC43OTIsOS41NDMgMC43OTIsOC4wNDMgMS4yNzcsNi43NzggMi4yNSw1Ljc1MSAzLjIyMiw0LjcyMyA0LjQ1OSw0LjIwOSA1Ljk1OSw0LjIwOSBjIDEuMTM5LDAgMi4xMzIsMC4yOTIgMi45NzksMC44NzUgMC44NDgsMC41ODQgMS40OCwxLjM2MSAxLjg5NiwyLjMzNCBsIDYuMzM1LC0yLjMzNCBjIC0wLjg5LC0yIC0yLjMyLC0zLjU3NyAtNC4yOTMsLTQuNzMgQyAxMC45MDQsLTAuNzk5IDguNjEyLC0xLjM3NSA2LC0xLjM3NSAzLjgzNCwtMS4zNzUgMS44MzMsLTAuOTE2IDAsMCIgc3R5bGU9ImZpbGw6IzFkZDk4MjtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4zMzMzMzMzLDAsMCwtMS4zMzMzMzMzLDE0MzguNjU1OSwxMTc4LjE0MjcpIj48L3BhdGg+PHBhdGggZD0ibSAwLDAgaCA2LjgzNCB2IC01LjEyNiBjIDAuMzg5LDEuNjExIDEuMjY0LDIuODg5IDIuNjI1LDMuODM0IDEuMzYxLDAuOTQ0IDIuOTAzLDEuNDE3IDQuNjI2LDEuNDE3IDEuNDQ0LDAgMi44MDYsLTAuMzQ4IDQuMDg0LC0xLjA0MiBsIC0zLjYyNiwtNS41MDEgYyAtMC42MzksMC41NTYgLTEuNDQ0LDAuODM0IC0yLjQxNywwLjgzNCAtMC44MDUsMCAtMS41OSwtMC4yMDkgLTIuMzU0LC0wLjYyNSBDIDkuMDA4LC02LjYyNiA4LjM4MywtNy4yMTcgNy44OTcsLTcuOTggNy40MTEsLTguNzQ1IDcuMTY3LC05LjYxMiA3LjE2NywtMTAuNTg1IFYgLTIxLjEyOCBIIDAgWiIgc3R5bGU9ImZpbGw6IzFkZDk4MjtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4zMzMzMzMzLDAsMCwtMS4zMzMzMzMzLDE0NjQuMjEzOSwxMTUxLjI0OTUpIj48L3BhdGg+PHBhdGggZD0iTSAwLDAgQyAtMC4yNzgsMC45NzIgLTAuODYxLDEuNzY0IC0xLjc1LDIuMzc1IC0yLjY0LDIuOTg2IC0zLjYyNSwzLjI5MiAtNC43MDksMy4yOTIgLTUuNzY1LDMuMjkyIC02LjcxNiwyLjk4NiAtNy41NjMsMi4zNzUgLTguNDExLDEuNzY0IC04Ljk3NCwwLjk3MiAtOS4yNTEsMCBaIG0gLTEwLjM1NSwtMTEuOTE4IGMgLTEuNzY1LDAuODg5IC0zLjE4MiwyLjE1OSAtNC4yNTEsMy44MTMgLTEuMDcsMS42NTMgLTEuNjA0LDMuNTc3IC0xLjYwNCw1Ljc3MSAwLDIuMzYxIDAuNTM0LDQuMzc2IDEuNjA0LDYuMDQzIDEuMDY5LDEuNjY3IDIuNDgsMi45MTcgNC4yMywzLjc1IDEuNzUsMC44MzQgMy42MzksMS4yNSA1LjY2NywxLjI1IDEuOTcyLDAgMy43NTcsLTAuMzk2IDUuMzU1LC0xLjE4OCBDIDIuMjQzLDYuNzMgMy41NDksNS41OTEgNC41NjMsNC4xMDQgNS41NzcsMi42MTggNi4xOTUsMC44NiA2LjQxNywtMS4xNjcgYyAwLjA1NiwtMC41IDAuMDg0LC0wLjkxNyAwLjA4NCwtMS4yNSAwLC0wLjMwNiAtMC4wMjgsLTAuNzM2IC0wLjA4NCwtMS4yOTIgaCAtMTYuMjEgYyAwLjIyMiwtMS4yMjMgMC44MzQsLTIuMTk0IDEuODM0LC0yLjkxNyAxLC0wLjcyMyAyLjEzOSwtMS4wODMgMy40MTcsLTEuMDgzIDAuOTcyLDAgMS44NjgsMC4xOTMgMi42ODgsMC41ODMgMC44MTksMC4zODkgMS40MzcsMC45NDQgMS44NTQsMS42NjcgbCA1LC0yLjU0MiBjIC0wLjk3MiwtMS42NCAtMi4zMTIsLTIuOTI0IC00LjAyMSwtMy44NTQgLTEuNzA4LC0wLjkzMiAtMy42MDQsLTEuMzk3IC01LjY4OCwtMS4zOTcgLTIsMCAtMy44ODIsMC40NDQgLTUuNjQ2LDEuMzM0IiBzdHlsZT0iZmlsbDojMWRkOTgyO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiB0cmFuc2Zvcm09Im1hdHJpeCgxLjMzMzMzMzMsMCwwLC0xLjMzMzMzMzMsMTUwNy45OTg0LDExNjIuMzA2OCkiPjwvcGF0aD48cGF0aCBkPSJtIDAsMCA5LjI5MiwxMC45MTggaCAtOS4zMzQgdiA1LjU0MyBIIDE2Ljc1MiBWIDExLjc5MyBMIDcuNTQyLDAuOTE3IGggOS4yOTMgViAtNC42NjcgSCAwIFoiIHN0eWxlPSJmaWxsOiMxZGQ5ODI7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIHRyYW5zZm9ybT0ibWF0cml4KDEuMzMzMzMzMywwLDAsLTEuMzMzMzMzMywxNTE4LjQ5OTcsMTE3My4xOTczKSI+PC9wYXRoPjxwYXRoIGQ9Im0gMCwwIGMgLTEuODMzLDAuOTE3IC0zLjI5MiwyLjIxNiAtNC4zNzUsMy44OTYgLTEuMDg0LDEuNjgxIC0xLjYyNiwzLjYwNSAtMS42MjYsNS43NzIgMCwyLjE2NyAwLjUyNyw0LjA4NCAxLjU4NCw1Ljc1MSAxLjA1NSwxLjY2NyAyLjUsMi45NDQgNC4zMzQsMy44MzQgMS44MzMsMC44ODkgMy44NjEsMS4zMzMgNi4wODMsMS4zMzMgMi41NTYsMCA0LjgzNCwtMC41ODMgNi44MzUsLTEuNzUgMiwtMS4xNjcgMy40NDQsLTIuNzM2IDQuMzM0LC00LjcwOSBsIC02LjM3NiwtMi4yOTIgYyAtMC40MTcsMC45NDQgLTEuMDU2LDEuNzE2IC0xLjkxNywyLjMxMyAtMC44NjEsMC41OTcgLTEuODM0LDAuODk2IC0yLjkxNywwLjg5NiAtMS41LDAgLTIuNzM3LC0wLjUyOCAtMy43MDksLTEuNTgzIEMgMS4yNzcsMTIuNDA0IDAuNzkyLDExLjA5OSAwLjc5Miw5LjU0MyAwLjc5Miw4LjA0MyAxLjI3Nyw2Ljc3OCAyLjI1LDUuNzUxIDMuMjIyLDQuNzIzIDQuNDU5LDQuMjA5IDUuOTU5LDQuMjA5IGMgMS4xMzksMCAyLjEzMiwwLjI5MiAyLjk3OSwwLjg3NSAwLjg0OCwwLjU4NCAxLjQ4LDEuMzYxIDEuODk2LDIuMzM0IGwgNi4zMzUsLTIuMzM0IGMgLTAuODksLTIgLTIuMzIsLTMuNTc3IC00LjI5MywtNC43MyBDIDEwLjkwNCwtMC43OTkgOC42MTIsLTEuMzc1IDYsLTEuMzc1IDMuODM0LC0xLjM3NSAxLjgzMywtMC45MTYgMCwwIiBzdHlsZT0iZmlsbDojMWRkOTgyO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiB0cmFuc2Zvcm09Im1hdHJpeCgxLjMzMzMzMzMsMCwwLC0xLjMzMzMzMzMsMTU1MC43MjYzLDExNzguMTQyNykiPjwvcGF0aD48cGF0aCBkPSJtIDAsMCBjIDEuMDE0LC0wLjk4NiAyLjI1NywtMS40NzkgMy43MywtMS40NzkgMS41LDAgMi43NzEsMC40OTMgMy44MTMsMS40NzkgMS4wNDEsMC45ODUgMS41NjIsMi4yNTcgMS41NjIsMy44MTMgMCwxLjY2NiAtMC41MTQsMyAtMS41NDIsNCAtMS4wMjcsMSAtMi4zMDYsMS41IC0zLjgzMywxLjUgLTEuNTI4LDAgLTIuNzg2LC0wLjUgLTMuNzcyLC0xLjUgLTAuOTg2LC0xIC0xLjQ3OSwtMi4zMzQgLTEuNDc5LC00IEMgLTEuNTIxLDIuMjU3IC0xLjAxNCwwLjk4NSAwLDAgbSAtMy40MTcsLTUuNjQ2IGMgLTEuNTQyLDAuOTcxIC0yLjc0NCwyLjI4NCAtMy42MDQsMy45MzcgLTAuODYyLDEuNjUzIC0xLjI5MiwzLjQ4IC0xLjI5Miw1LjQ4IDAsMi4yNzggMC40MjMsNC4yNSAxLjI3MSw1LjkxNyAwLjg0NywxLjY2NyAyLjAwNiwyLjk0NSAzLjQ3OSwzLjgzNCAxLjQ3MywwLjg4OSAzLjEzOSwxLjMzMyA1LjAwMSwxLjMzMyAxLjgwNiwwIDMuNDcyLC0wLjQ2NCA1LC0xLjM5NSAxLjUyOCwtMC45MzEgMi41MTUsLTIuMjMgMi45NTksLTMuODk3IHYgNC44NzYgaCA2LjgzNCBWIC02LjY4OCBIIDkuNDM5IHYgNC45MTcgQyA4Ljk5NCwtMy4zNTQgOC4wMzYsLTQuNjQgNi41NjMsLTUuNjI2IDUuMDkxLC02LjYxMiAzLjUwNywtNy4xMDUgMS44MTMsLTcuMTA1IGMgLTEuOTQ1LDAgLTMuNjg4LDAuNDg2IC01LjIzLDEuNDU5IiBzdHlsZT0iZmlsbDojMWRkOTgyO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiB0cmFuc2Zvcm09Im1hdHJpeCgxLjMzMzMzMzMsMCwwLC0xLjMzMzMzMzMsMTU4Ny4zNjg4LDExNzAuNTAyKSI+PC9wYXRoPjxwYXRoIGQ9Im0gMCwwIGggNi43OTIgdiAtNC44NzYgYyAwLjMzNCwxLjYzOSAxLjIxNiwyLjkzMSAyLjY0NywzLjg3NiAxLjQzLDAuOTQzIDIuOTY1LDEuNDE2IDQuNjA0LDEuNDE2IDEuODM0LDAgMy40MTEsLTAuNDU4IDQuNzMsLTEuMzc1IDEuMzIsLTAuOTE2IDIuMzQsLTIuMjM2IDMuMDYzLC0zLjk1OSAwLjY5NCwxLjY0IDEuNzc4LDIuOTM5IDMuMjUxLDMuODk3IDEuNDcyLDAuOTU5IDMuMDU2LDEuNDM3IDQuNzUsMS40MzcgMS44NjEsMCAzLjUwNywtMC40MTYgNC45MzgsLTEuMjUgMS40MzEsLTAuODMzIDIuNTU2LC0yLjA1NiAzLjM3NiwtMy42NjcgMC44MTksLTEuNjExIDEuMjI5LC0zLjU0MiAxLjIyOSwtNS43OTIgdiAtMTAuODM1IGggLTYuODM0IHYgMTAuODM1IGMgMCwxLjU1NiAtMC40MTcsMi44MDYgLTEuMjUsMy43NSAtMC44MzQsMC45NDQgLTEuOTU5LDEuNDE3IC0zLjM3NiwxLjQxNyAtMS40NzIsMCAtMi42MTgsLTAuNDY2IC0zLjQzOCwtMS4zOTUgLTAuODE5LC0wLjkzMiAtMS4yMjksLTIuMjAzIC0xLjIyOSwtMy44MTQgdiAtMTAuNzkzIGggLTYuODM0IHYgMTAuODM1IGMgMCwxLjU4MyAtMC40MDMsMi44NCAtMS4yMDksMy43NzIgLTAuODA2LDAuOTI5IC0xLjkwMywxLjM5NSAtMy4yOTIsMS4zOTUgLTEuNDE3LDAgLTIuNTcsLTAuNDg2IC0zLjQ1OSwtMS40NTggQyA3LjU3LC03LjU1OCA3LjEyNiwtOC43NzkgNy4xMjYsLTEwLjI1MiBMIDcuMDg0LC0yMS4xMjggSCAwIFoiIHN0eWxlPSJmaWxsOiMxZGQ5ODI7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIHRyYW5zZm9ybT0ibWF0cml4KDEuMzMzMzMzMywwLDAsLTEuMzMzMzMzMywxNjExLjYyMTUsMTE1MS4yNDk1KSI+PC9wYXRoPjxwYXRoIGQ9Im0gMCwwIGMgMC45NzIsLTEuMDI4IDIuMjA5LC0xLjU0MiAzLjcwOSwtMS41NDIgMS41MjcsMCAyLjc5MiwwLjUwNyAzLjc5MiwxLjUyMSAxLDEuMDE0IDEuNSwyLjI4NiAxLjUsMy44MTMgMCwxLjU1NiAtMC41LDIuODYxIC0xLjUsMy45MTggLTEsMS4wNTUgLTIuMjY1LDEuNTgzIC0zLjc5MiwxLjU4MyBDIDIuMjA5LDkuMjkzIDAuOTcyLDguNzcyIDAsNy43MyAtMC45NzMsNi42ODggLTEuNDU4LDUuMzc2IC0xLjQ1OCwzLjc5MiAtMS40NTgsMi4yOTIgLTAuOTczLDEuMDI3IDAsMCBtIC0yLjI1LC01Ljc1MSBjIC0xLjgzMywwLjkxNyAtMy4yOTIsMi4yMTYgLTQuMzc1LDMuODk3IC0xLjA4NCwxLjY4IC0xLjYyNiwzLjYwNCAtMS42MjYsNS43NzEgMCwyLjE2NyAwLjUyNyw0LjA4NCAxLjU4NCw1Ljc1MSAxLjA1NSwxLjY2NyAyLjUsMi45NDQgNC4zMzQsMy44MzQgMS44MzMsMC44ODkgMy44NjEsMS4zMzMgNi4wODMsMS4zMzMgMi4yNzgsMCA0LjMyOCwtMC40NDQgNi4xNDcsLTEuMzMzIDEuODIsLTAuODkgMy4yNTcsLTIuMTYgNC4zMTMsLTMuODE0IDEuMDU2LC0xLjY1MiAxLjU4NCwtMy41NzcgMS41ODQsLTUuNzcxIDAsLTIuMTY3IC0wLjUwNywtNC4wODMgLTEuNTIxLC01Ljc1IEMgMTMuMjU4LC0zLjUgMTEuODM1LC00Ljc5OSAxMC4wMDEsLTUuNzI5IDguMTY4LC02LjY2MSA2LjA4NCwtNy4xMjYgMy43NSwtNy4xMjYgYyAtMi4xNjYsMCAtNC4xNjcsMC40NTkgLTYsMS4zNzUiIHN0eWxlPSJmaWxsOiMxZGQ5ODI7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIHRyYW5zZm9ybT0ibWF0cml4KDEuMzMzMzMzMywwLDAsLTEuMzMzMzMzMywxNjc3LjczOTksMTE3MC40NzQ3KSI+PC9wYXRoPjxwYXRoIGQ9Ik0gMCwwIEMgLTEuNSwwLjYyNSAtMi43MDksMS41MzUgLTMuNjI1LDIuNzI5IC00LjU0MiwzLjkyNCAtNS4wMDEsNS4zMTMgLTUuMDAxLDYuODk3IEggMS4yMDggQyAxLjI5Miw1Ljk4IDEuNjUyLDUuMjY1IDIuMjkyLDQuNzUxIDIuOTMxLDQuMjM2IDMuNzIyLDMuOTggNC42NjcsMy45OCBjIDAuNzUsMCAxLjM2MSwwLjE2NiAxLjgzMywwLjUgMC40NzMsMC4zMzMgMC43MDksMC43OTEgMC43MDksMS4zNzUgMCwwLjU4MyAtMC4yMjksMS4wNDggLTAuNjg4LDEuMzk2IC0wLjQ1OCwwLjM0OCAtMS4yMDIsMC41OSAtMi4yMjksMC43MjkgLTMuMDg0LDAuMzYxIC01LjQwNCwxIC02Ljk1OSwxLjkxNyAtMS41NTcsMC45MTcgLTIuMzM0LDIuNDMxIC0yLjMzNCw0LjU0MiAwLDEuMzA2IDAuMzc1LDIuNDU5IDEuMTI2LDMuNDU5IDAuNzUsMSAxLjc5OCwxLjc3MiAzLjE0NiwyLjMxMyAxLjM0NywwLjU0MiAyLjg4MSwwLjgxMiA0LjYwNCwwLjgxMiAyLjc3OCwwIDUuMDc3LC0wLjY4IDYuODk3LC0yLjA0MSAxLjgxOSwtMS4zNjIgMi43NTcsLTMuMjkzIDIuODEzLC01Ljc5MyBIIDcuMzc2IGMgLTAuMDU2LDAuODYyIC0wLjM5LDEuNTYzIC0xLjAwMSwyLjEwNSAtMC42MTEsMC41NDIgLTEuMzg5LDAuODEyIC0yLjMzMywwLjgxMiAtMC43MjMsMCAtMS4zMDYsLTAuMTg3IC0xLjc1LC0wLjU2MiAtMC40NDUsLTAuMzc1IC0wLjY2NywtMC44NTUgLTAuNjY3LC0xLjQzOCAwLC0wLjU4MyAwLjI1LC0xLjA3IDAuNzUsLTEuNDU5IDAuNSwtMC4zODggMS4zMTksLTAuNjggMi40NTksLTAuODc1IDIuMjc3LC0wLjQxNiA0LjAyMSwtMC44MjYgNS4yMjksLTEuMjI5IDEuMjA5LC0wLjQwMiAyLjExOSwtMSAyLjczLC0xLjc5MSBDIDEzLjQwNCw3Ljk2IDEzLjcxLDYuODU1IDEzLjcxLDUuNDM4IDEzLjcxLDMuMzgzIDEyLjg5NywxLjgwNiAxMS4yNzIsMC43MDkgOS42NDcsLTAuMzg5IDcuNTI4LC0wLjkzNyA0LjkxNywtMC45MzcgMy4xMzksLTAuOTM3IDEuNSwtMC42MjUgMCwwIiBzdHlsZT0iZmlsbDojMWRkOTgyO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiB0cmFuc2Zvcm09Im1hdHJpeCgxLjMzMzMzMzMsMCwwLC0xLjMzMzMzMzMsMTcwOC4xMzMyLDExNzguNzI2KSI+PC9wYXRoPjwvZz48L3N2Zz4=" alt="Crezcamos" width="263" height="26">
+      <span><b>Feria MIA 2026</b><small>11 al 13 de diciembre · CENFER, Bucaramanga</small></span>
+    </a>
+  </div>
+  <div class="searchband"><div class="wrap">
+    <input class="search" type="search" id="q" placeholder="¿Qué quieres hacer? Ej.: invitar" aria-label="Buscar una guía. Escribe lo que quieres hacer">
+  </div></div>
+</header>
+<main class="wrap" id="contenido" tabindex="-1"></main>
+<footer><div class="wrap">Cada video se abre en una pestaña nueva.</div></footer>
+<noscript><p class="wrap">Para ver las guías, activa JavaScript en tu navegador.</p></noscript>
+
+<script>
+/* ===== DATOS =====
+   VIDEOS: código del archivo en Drive, enlace y duración en segundos.
+   GUIAS: cada paso tiene t (título), d (qué hacer) y v (código de video, opcional).
+   Para agregar un video o una guía solo se cambia esta parte. */
+const VIDEOS = {
+ "ADM-01":{url:"https://drive.google.com/file/d/15jBjaPwlWscFCvnxYvAhGh2OAnZsOsJj/view?usp=drivesdk",seg:13},
+ "ADM-03":{url:"https://drive.google.com/file/d/1z_pUJHyVXp6db4aEJIvz_tKcrgvS6UhC/view?usp=drivesdk",seg:22},
+ "ADM-04":{url:"https://drive.google.com/file/d/1xM9wBmH6wO5a1zsY0ghG_xT0Bhk-Ef3x/view?usp=drivesdk",seg:14},
+ "ADM-05":{url:"https://drive.google.com/file/d/1vIZva5b4R55Pfcmzf7B1PMbxXpkhhW_k/view?usp=drivesdk",seg:49},
+ "ADM-06":{url:"https://drive.google.com/file/d/19WMJpoTwz1KM0xcw3LmJzv3L5wH0VccA/view?usp=drivesdk",seg:37},
+ "ADM-07":{url:"https://drive.google.com/file/d/1Oycl_K3ad__3YW77LWCCTG3hJ1dbAMr-/view?usp=drivesdk",seg:27},
+ "ADM-09":{url:"https://drive.google.com/file/d/1qZ446CQrpOwcwx0dDzAtgB_SOOp7rBgV/view?usp=drivesdk",seg:14},
+ "ADM-10":{url:"https://drive.google.com/file/d/1bvcGlvDnTam5MZ5GXoYwOPvVBfWj8RIx/view?usp=drivesdk",seg:32},
+ "ADM-11":{url:"https://drive.google.com/file/d/1nP-GNTgno0kdlua0-duVCwZatsfygNn3/view?usp=drivesdk",seg:12},
+ "ADM-12":{url:"https://drive.google.com/file/d/1MTSTo6OzUUvB4d_AtAqd13rPBr2A5TmI/view?usp=drivesdk",seg:28},
+ "ADM-13":{url:"https://drive.google.com/file/d/1QPP0Ntn3_-WWXlvYIXX5teTz6r8aUp4E/view?usp=drivesdk",seg:29},
+ "ADM-14":{url:"https://drive.google.com/file/d/1en69gp-Y0b4PvNOw35Suxpq2mkxpAFDh/view?usp=drivesdk",seg:16},
+ "ADM-16":{url:"https://drive.google.com/file/d/1fhxqpIhAuc7Nk7W9FDn3HxtDsQWHGC92/view?usp=drivesdk",seg:24},
+ "ADM-20":{url:"https://drive.google.com/file/d/1BCR0nvPoWM0sypSKAj8k-o39-f2_7a2x/view?usp=drivesdk",seg:23},
+ "ADM-21":{url:"https://drive.google.com/file/d/14HmLkXpE7PgR-4fJP6O69oWjtJ1zNOR6/view?usp=drivesdk",seg:14},
+ "ADM-22":{url:"https://drive.google.com/file/d/1SkeAlaAeKT-8lRphJpNsuFnC7dRr2tN8/view?usp=drivesdk",seg:21},
+ "ADM-23":{url:"https://drive.google.com/file/d/1lBUjvBmy0FY0lKkITf1EkpCp0Ql-uXcT/view?usp=drivesdk",seg:34},
+ "ADM-24":{url:"https://drive.google.com/file/d/1DiKCh7t0BrXXIj2pGqPurshaNaUnPk3J/view?usp=drivesdk",seg:36},
+ "ADM-25":{url:"https://drive.google.com/file/d/1-fKpP4NmKTOM5lfp-u-exd3s02cYI70k/view?usp=drivesdk",seg:44},
+ "ADM-26":{url:"https://drive.google.com/file/d/1Y2jpgslii7QBANa2RxFXLAQWWrOgZF2n/view?usp=drivesdk",seg:13},
+ "ADM-30":{url:"https://drive.google.com/file/d/1eDHUBmH4y4hHDA-nI4ZwsaaNi5xpaD7X/view?usp=drivesdk",seg:18},
+ "CAJ-01":{url:"https://drive.google.com/file/d/1tZYW20kuqn6o2-iaksu-aDFuuPb-a2-R/view?usp=drivesdk",seg:8},
+ "CAJ-02":{url:"https://drive.google.com/file/d/1KuWfpqpPVLAMISF8HcUecnP4ODalZVy8/view?usp=drivesdk",seg:18},
+ "CAJ-05":{url:"https://drive.google.com/file/d/1ZQuHpGah_CYmnwiUk5VnH5-th3kG82Nn/view?usp=drivesdk",seg:32},
+ "CAJ-06":{url:"https://drive.google.com/file/d/1CcRgVChSXvltCvTOJEQKeD8pYYMqN9r7/view?usp=drivesdk",seg:29},
+ "CAJ-07":{url:"https://drive.google.com/file/d/1TiQSBAbdNzLhozl85MKz_WoRm1dNKBpv/view?usp=drivesdk",seg:16},
+ "CAJ-09":{url:"https://drive.google.com/file/d/1Df5Cevq_ABmPw7LH41GfEQdiWGaIcIHZ/view?usp=drivesdk",seg:29},
+ "CAJ-11":{url:"https://drive.google.com/file/d/1vf8IXqsY2Tfr7-XsM3aBQ_nWp_mYoGHv/view?usp=drivesdk",seg:11},
+ "EXP-01":{url:"https://drive.google.com/file/d/1GGwSMx4NV488EVrcmCWGKDoGN8xuQwFx/view?usp=drivesdk",seg:26},
+ "EXP-02":{url:"https://drive.google.com/file/d/1rEcRln-cFxz5MrevIfAuz3MT38AFhSoY/view?usp=drivesdk",seg:14},
+ "EXP-03":{url:"https://drive.google.com/file/d/16VzbDc7skw5jg9a_4GAvXK1c1VESSNxW/view?usp=drivesdk",seg:5},
+ "EXP-05":{url:"https://drive.google.com/file/d/15d9fCQgWxuCYJH5r_sDNuGl50UAnGl0q/view?usp=drivesdk",seg:58},
+ "EXP-06":{url:"https://drive.google.com/file/d/1GoP1T7izNG5eg0y8qbUlbVHxl4xWzB2m/view?usp=drivesdk",seg:20},
+ "EXP-07":{url:"https://drive.google.com/file/d/1Zrd_yxtkF_4aeevg-jcQ6eou-3MSfklB/view?usp=drivesdk",seg:17},
+ "EXP-08":{url:"https://drive.google.com/file/d/1JLz8OaYYxh-eIrAl8K5lplooFXZR4YZG/view?usp=drivesdk",seg:12},
+ "EXP-09":{url:"https://drive.google.com/file/d/1MIf1h3E0yZHN7v16BAhrIcKMQ8f4acAK/view?usp=drivesdk",seg:20},
+ "EXP-11":{url:"https://drive.google.com/file/d/1O1kU3kff-M9w3MH_q_IizkLCu9pb_IuR/view?usp=drivesdk",seg:11},
+ "INV-01":{url:"https://drive.google.com/file/d/1N1jn3wGNZwr3dH4pLv08YnS6lxUA2bYA/view?usp=drivesdk",seg:25},
+ "INV-05":{url:"https://drive.google.com/file/d/1LM9fqKdqyidqqahXeT8IcoGEqNtoDd6D/view?usp=drivesdk",seg:9},
+ "INV-06":{url:"https://drive.google.com/file/d/1PauGZ7rOMnMgVJN8Ew2hfzbT1xPCxqbC/view?usp=drivesdk",seg:6},
+ "PUE-01":{url:"https://drive.google.com/file/d/1sOzfxUXVrn-d0tfnRq5hcJFPixwPmqrl/view?usp=drivesdk",seg:10},
+ "PUE-02":{url:"https://drive.google.com/file/d/13WwYQTsfUhc2yVPpVRHqwyvvQjuNBSQw/view?usp=drivesdk",seg:10},
+ "PUE-03":{url:"https://drive.google.com/file/d/1tI322CMLSLxz3pISlCrN08UT90ThXJ3p/view?usp=drivesdk",seg:11},
+ "VIS-01":{url:"https://drive.google.com/file/d/1LOf3fDgzgOD6-tdJ7kbL0CWtW26ph3be/view?usp=drivesdk",seg:13},
+ "VIS-03":{url:"https://drive.google.com/file/d/1A99GK3UOv3LufhU3AI8Oy2Xau8DnS5cX/view?usp=drivesdk",seg:10},
+ "VIS-06":{url:"https://drive.google.com/file/d/1Fpk9E0fg9IhprcXoeEJUi9-6iGLCK6mj/view?usp=drivesdk",seg:61},
+ "VIS-08":{url:"https://drive.google.com/file/d/1gdbuLj5ZsmdPaETHUoHOVh1wvMyAMMLs/view?usp=drivesdk",seg:18}
+};
+
+const SITIO = "mia2026.tiendascrezcapay.com";
+
+const PERFILES = [
+ {id:"expositor", nombre:"Expositor", frase:"Tengo un stand y quiero invitar personas.", icono:'<path d="M4 10V20h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M10 20v-5h4v5"/>'},
+ {id:"invitado", nombre:"Invitado", frase:"Un expositor me envió un pase.", icono:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>'},
+ {id:"comprador", nombre:"Comprador", frase:"Quiero comprar mi boleta.", icono:'<path d="M5 8h14l-1 12H6L5 8M9 10V7a3 3 0 0 1 6 0v3"/>'},
+ {id:"cajero", nombre:"Cajero", frase:"Vendo boletas en la taquilla.", icono:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v.01M18 15v.01"/>'},
+ {id:"puerta", nombre:"Control de acceso", frase:"Reviso las boletas en la entrada.", icono:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12l3 3 5-6"/>'},
+ {id:"administrador", nombre:"Administrador de MIA", frase:"Organizo los negocios de la feria.", icono:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'}
+];
+
+const P = (t,d,v)=>({t,d,v});
+const G = (perfil,id,pregunta,claves,pasos,sigue,grupo)=>({perfil,id,pregunta,claves,pasos,sigue,grupo});
+
+/* Pasos que se repiten en varias guías */
+const entraExpositor = P("Entra con tu usuario y contraseña", `Abre ${SITIO}/expositor/ y escribe tus datos. Pulsa «Acceder» y verás «Pases de cortesía».`, "EXP-02");
+const entraAdmin = P("Entra al panel de administración", "En la pantalla de ingreso, escribe tu usuario y contraseña y pulsa «Acceder». Verás el «Escritorio».", "ADM-01");
+const buscaNegocio = P("Busca el negocio", "En el menú, abre «Usuarios». Escribe el nombre del negocio y pulsa «Buscar usuarios».", "ADM-04");
+
+const GUIAS = [
+ /* Expositor */
+ G("expositor","entrar","¿Cómo entro por primera vez?","ingresar acceso contraseña clave usuario sesión correo salir",[
+  P("Abre el correo de la feria", "Busca el correo «Restablecer la contraseña» de Feria MIA y pulsa el enlace que trae.", "EXP-01"),
+  P("Crea tu contraseña", "Escribe una contraseña segura y pulsa «Guardar contraseña». Verás un aviso de que quedó guardada.", "EXP-01"),
+  entraExpositor,
+  P("Sal cuando termines", "Pulsa «Salir», arriba junto a tu cuenta. Volverás a la pantalla de ingreso.", "EXP-03")
+ ],[["expositor/invitar","¿Cómo invito a alguien a la feria?"]]),
+ G("expositor","invitar","¿Cómo invito a alguien a la feria?","invitar invitación invitado cortesía pase regalar enviar boleta cupo",[
+  P("Crea tu contraseña (solo la primera vez)", "Abre el correo «Restablecer la contraseña», pulsa el enlace y guarda tu contraseña. Si ya la tienes, pasa al paso 2.", "EXP-01"),
+  entraExpositor,
+  P("Mira cuántos pases te quedan", "Arriba verás tu total de pases y cuántos tienes disponibles para cada día."),
+  P("Escribe los datos de tu invitado", "Elige la entrada del día. Escribe su documento, nombre completo, correo y teléfono. Empresa y cargo son opcionales.", "EXP-05"),
+  P("Envía el pase", "Marca la casilla de autorización de datos y pulsa «Registrar y enviar pase». Verás un aviso de que el enlace fue enviado a su correo. El pase queda «Pendiente» hasta que lo active.", "EXP-05"),
+  P("Tu invitado activa su pase", "Tu invitado abre el correo, pulsa el enlace y confirma sus datos. Después verá su boleta.", "INV-01"),
+  P("Revisa si ya lo activó", "Baja a «Historial de pases». «Pendiente» quiere decir que falta activarlo. «Entregado», que ya lo activó.", "EXP-08")
+ ],[["invitado/recibi","¿Qué hace mi invitado?"],["expositor/reenviar","¿Cómo reenvío o anulo un pase?"]]),
+ G("expositor","estado","¿Cómo veo si mi invitado ya activó su pase?","estado activado entregado pendiente historial lista buscar filtrar descargar reporte cortesía pase",[
+  entraExpositor,
+  P("Mira el historial de pases", "Baja a «Historial de pases». «Pendiente» quiere decir que falta activarlo. «Entregado», que ya lo activó.", "EXP-08"),
+  P("Busca a una persona", "Escribe su documento o nombre en el buscador. También puedes tocar los botones de arriba para ver un solo día.", "EXP-09"),
+  P("Descarga tu lista (si la necesitas)", "Pulsa «Descargar reporte (CSV)». Se descargará un archivo con tus pases.", "EXP-11")
+ ],[["expositor/reenviar","¿Cómo reenvío o anulo un pase?"]]),
+ G("expositor","reenviar","¿Cómo reenvío o anulo un pase?","reenviar anular cancelar borrar enlace nuevo no llegó correo cortesía pase cupo",[
+  entraExpositor,
+  P("Para reenviar: pide un enlace nuevo", "En «Historial de pases», busca el pase «Pendiente» y pulsa «Nuevo enlace». Verás un aviso de que se envió al correo de tu invitado.", "EXP-06"),
+  P("Para anular: quita el pase", "En el pase «Pendiente», pulsa «Anular». Quedará como «Anulado» y ese pase volverá a estar disponible.", "EXP-07")
+ ],[["invitado/recibi","¿Qué hace mi invitado?"]]),
+
+ /* Invitado */
+ G("invitado","recibi","Recibí un pase, ¿qué hago?","activar cortesía invitación pase correo enlace boleta qr",[
+  P("Abre el correo", "Busca «Tu pase de cortesía» de Feria MIA y pulsa el enlace. El enlace sirve una sola vez.", "INV-01"),
+  P("Confirma tus datos", "Escribe tu documento y tu correo o teléfono, los mismos que le diste al expositor. Pulsa «Ver mis tickets».", "INV-01"),
+  P("Mira tu boleta", "Verás tu boleta con un código QR. Puedes pulsar «Imprimir».", "INV-01")
+ ],[["invitado/boleta","¿Dónde encuentro mi boleta?"]]),
+ G("invitado","boleta","¿Dónde encuentro mi boleta?","boleta ticket qr correo entrada perdí descargar",[
+  P("Busca el correo en tu bandeja", "Abre «Tus tickets de cortesía», de Feria MIA.", "INV-05"),
+  P("Ten a la mano tu código QR", "Dentro del correo está tu boleta con el código QR. Preséntalo en la entrada de la feria.", "INV-05")
+ ],[["invitado/usado","El enlace dice que ya se usó, ¿qué hago?"]]),
+ G("invitado","usado","El enlace dice que ya se usó, ¿qué hago?","enlace usado no válido error no abre pase cortesía",[
+  P("Lee el aviso", "Verás: «Este enlace no es válido o ya fue utilizado».", "INV-06"),
+  P("Si ya habías activado tu pase", "No necesitas el enlace. Tu boleta está en el correo «Tus tickets de cortesía».", "INV-05"),
+  P("Si no lo habías activado", "Pide al expositor que te envíe un enlace nuevo. Así lo hace el expositor.", "EXP-06")
+ ],[["invitado/boleta","¿Dónde encuentro mi boleta?"]]),
+
+ /* Comprador */
+ G("comprador","comprar","¿Cómo compro mi boleta?","comprar compra boleta entrada pagar pago carrito precio pse crezcapay",[
+  P("Elige el día y la cantidad", `Entra a ${SITIO}. Elige la entrada del día que quieres, la cantidad y pulsa «Añadir al carrito».`, "VIS-01"),
+  P("Revisa tu carrito", "Abre el carrito. Usa «+» para cambiar la cantidad o la papelera para quitar una entrada.", "VIS-03"),
+  P("Escribe tus datos", "Pasa a finalizar la compra. Escribe tu correo, nombre y dirección, y pulsa «Realizar el pedido».", "VIS-06"),
+  P("Paga con CrezcaPay", "Elige PSE y tu banco, y pulsa «Continuar con PSE». Al terminar verás «Pedido recibido».", "VIS-06")
+ ],[["comprador/boleta","¿Dónde llega mi boleta?"]]),
+ G("comprador","boleta","¿Dónde llega mi boleta?","boleta correo llega qr ticket entrada descargar imprimir",[
+  P("Abre tu correo", "Busca «Tus boletas – Feria MIA 2026». Llega al correo que escribiste al comprar.", "VIS-08"),
+  P("Usa tu código QR", "Verás un código QR por cada boleta. Preséntalo en la entrada, desde tu celular o impreso.", "VIS-08")
+ ],[["comprador/comprar","¿Cómo compro mi boleta?"]]),
+
+ /* Cajero */
+ G("cajero","vender","¿Cómo vendo una boleta en taquilla?","vender venta taquilla caja ingresar entrar boleta vaciar",[
+  P("Entra a la taquilla", `Abre ${SITIO}/pos, escribe tu usuario y contraseña y pulsa «Acceder».`, "CAJ-01"),
+  P("Arma la venta", "Elige el día. Suma entradas con «+1», «+2» o «+5». A la derecha verás el total.", "CAJ-02"),
+  P("Si te equivocas, vacía la venta", "Pulsa «Vaciar» para empezar de nuevo.", "CAJ-02")
+ ],[["cajero/cobrar","¿Cómo cobro?"]]),
+ G("cajero","cobrar","¿Cómo cobro?","cobrar pago efectivo datáfono tarjeta cambio vueltas recibo imprimir",[
+  P("En efectivo", "Con las entradas elegidas, escribe cuánto recibes. Verás el cambio que debes entregar. Pulsa «Cobrar e imprimir».", "CAJ-05"),
+  P("Con datáfono", "Toca «Datáfono». Puedes anotar el número del comprobante. Pulsa «Cobrar e imprimir».", "CAJ-06"),
+  P("Datos del comprador (opcional)", "Antes de cobrar puedes escribir su nombre y su correo. Si escribes el correo, se le envía la boleta.", "CAJ-05"),
+  P("Confirma la venta", "Verás «Venta registrada», con el recibo y las boletas. Para imprimirlos, usa «Imprimir recibo y boletas».", "CAJ-05")
+ ],[["cajero/reimprimir","¿Cómo reimprimo?"],["cajero/cierre","¿Cómo hago el cierre de caja?"]]),
+ G("cajero","reimprimir","¿Cómo reimprimo?","reimprimir imprimir de nuevo perdió boleta ticket correo",[
+  P("Busca la compra", "Pulsa «Reimprimir ticket». Escribe el correo exacto de la compra y pulsa «Buscar».", "CAJ-07"),
+  P("Confirma quién es", "Abre el pedido. Revisa el nombre y el correo del cliente antes de entregar.", "CAJ-07"),
+  P("Reimprime", "Marca las boletas y pulsa «Reimprimir seleccionados». Verás «Reimpresión registrada».", "CAJ-07")
+ ],[["cajero/cierre","¿Cómo hago el cierre de caja?"]]),
+ G("cajero","cierre","¿Cómo hago el cierre de caja?","cierre caja total recaudo historial ventas del día imprimir cuadrar",[
+  P("Revisa tus ventas", "Arriba verás lo vendido hoy. En «Historial», elige una fecha y pulsa «Ver». Con «Ver / reimprimir» abres una venta.", "CAJ-09"),
+  P("Abre el cierre", "Pulsa «Cierre de caja». Compara el total en efectivo, en datáfono y el efectivo que debes tener.", "CAJ-11"),
+  P("Imprime el cierre", "Pulsa «Imprimir» y elige la impresora en la ventana que se abre.", "CAJ-11")
+ ],[["cajero/vender","¿Cómo vendo una boleta en taquilla?"]]),
+
+ /* Control de acceso */
+ G("puerta","revisar","¿Cómo entro y reviso una boleta?","entrar revisar validar boleta puerta ingreso código inválido otro día",[
+  P("Entra con tu usuario y contraseña", "En la pantalla de ingreso, escribe tus datos y pulsa «Acceder». Verás la tienda de boletas.", "PUE-01"),
+  P("Abre la consulta de la boleta", `En el navegador escribe ${SITIO}/validar/?c= y pega enseguida el código de la boleta.`, "PUE-02"),
+  P("Lee el resultado", "El resultado aparece en grande. Léelo completo; por ejemplo, puede decir «Ticket de otro día».", "PUE-02"),
+  P("Si el código está mal", "Verás «Ticket inválido» en rojo. Eso pasa cuando el código no está completo o no existe.", "PUE-03")
+ ],[]),
+
+ /* Administrador */
+ G("administrador","crear","¿Cómo creo un negocio?","crear nuevo negocio expositor usuario alta registrar ver lista buscar",[
+  entraAdmin,
+  P("Mira los negocios que ya existen", "Abre «Usuarios» y toca «Expositor MIA».", "ADM-03"),
+  P("Comprueba que no esté creado", "Escribe el nombre del negocio y pulsa «Buscar usuarios».", "ADM-04"),
+  P("Crea el negocio", "Abre «Usuarios» › «Añadir usuario». Escribe usuario, correo y nombre. Elige el perfil «Expositor MIA» y pulsa «Añadir usuario».", "ADM-05")
+ ],[["administrador/contrasena","¿Cómo le envío el enlace para su contraseña?"],["administrador/cupo","¿Cómo cambio su cupo y su stand?"]]),
+ G("administrador","correo","¿Cómo le cambio el correo?","cambiar editar correo email negocio",[
+  entraAdmin, buscaNegocio,
+  P("Cambia el correo", "Abre «Editar», escribe el correo nuevo y pulsa «Actualizar usuario».", "ADM-07")
+ ],[["administrador/contrasena","¿Cómo le envío el enlace para su contraseña?"]]),
+ G("administrador","nombre","¿Cómo le cambio el nombre?","cambiar editar nombre negocio",[
+  entraAdmin, buscaNegocio,
+  P("Cambia el nombre", "Abre «Editar» y escribe el nombre nuevo en «Primer nombre».", "ADM-06"),
+  P("Muestra el nombre nuevo", "Elígelo en «Mostrar este nombre públicamente» y pulsa «Actualizar usuario».", "ADM-06")
+ ],[["administrador/correo","¿Cómo le cambio el correo?"]]),
+ G("administrador","cupo","¿Cómo cambio su cupo y su stand?","cupo stand pases cortesías cambiar ver local puesto",[
+  entraAdmin,
+  P("Mira su stand", "En el menú, abre «Cortesías MIA». Busca el negocio y lee la columna «Stand».", "ADM-09"),
+  P("Mira su cupo", "En la misma tabla, las columnas de cada día muestran cuántos pases tiene.", "ADM-11"),
+  P("Cambia el stand", "Escribe el stand nuevo y pulsa «Guardar cupos».", "ADM-10"),
+  P("Cambia el cupo en la tabla", "Escribe el número de pases de cada día y pulsa «Guardar cupos».", "ADM-12"),
+  P("Otra forma: desde su ficha", "Abre el usuario. En «Cupo por tipo y día», cambia el número de cada línea y pulsa «Actualizar usuario».", "ADM-13")
+ ],[["administrador/contrasena","¿Cómo le envío el enlace para su contraseña?"]]),
+ G("administrador","contrasena","¿Cómo le envío el enlace para su contraseña?","contraseña clave enlace restablecer enviar acceso olvidó",[
+  entraAdmin,
+  P("Envía el enlace", "Abre «Usuarios», ubica el negocio y pulsa «Enviar el restablecimiento de la contraseña». Verás un aviso de que fue enviado.", "ADM-14"),
+  P("El negocio crea su contraseña", "Recibirá un correo con el enlace. Allí escribe su contraseña y la guarda.", "EXP-01")
+ ],[["expositor/invitar","¿Qué hace el expositor después?"]]),
+ G("administrador","borrar","¿Cómo borro un negocio?","borrar eliminar quitar negocio usuario",[
+  entraAdmin, buscaNegocio,
+  P("Borra el negocio", "Revisa bien que sea el correcto. Pulsa «Borrar» y después «Confirmar borrado».", "ADM-16"),
+  P("Comprueba que ya no esté", "Búscalo otra vez. No debe aparecer en la lista.", "ADM-16")
+ ],[["administrador/crear","¿Cómo creo un negocio?"]]),
+ G("administrador","ventas","¿Cómo reviso pedidos y ventas?","pedidos ventas ingresos dinero análisis reporte estado precios entradas",[
+  entraAdmin,
+  P("Mira los pedidos", "Abre «WooCommerce» › «Pedidos». Arriba puedes ver solo los completados u otro estado.", "ADM-20"),
+  P("Abre un pedido", "Toca un pedido para ver sus datos, lo que compró y el total.", "ADM-21"),
+  P("Mira cuánto se ha vendido", "Abre «Análisis». Verás ventas y pedidos. En «Ingresos» está el detalle por día.", "ADM-24"),
+  P("Mira las entradas y sus precios", "Abre «Productos» y toca «Publicados» o «Borradores».", "ADM-22")
+ ],[]),
+ G("administrador","otras","Otras consultas del administrador","informes salud sitio pagos crezcapay ajustes inventario woocommerce existencias",[
+  P("Informes de WooCommerce", "Abre «WooCommerce» › «Informes» y elige el periodo que quieres ver.", "ADM-25"),
+  P("Inventario de una entrada", "Abre «Productos», toca una entrada y entra a «Inventario».", "ADM-23"),
+  P("Salud del sitio", "Abre «Herramientas» › «Salud del sitio» para leer los avisos.", "ADM-26"),
+  P("Ajustes de pago de CrezcaPay", "Abre «WooCommerce» › «Ajustes» › «Pagos» y entra a CrezcaPay. No cambies nada si solo estás consultando.", "ADM-30")
+ ],[], "otras")
+];
+
+/* ===== LÓGICA ===== */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const PALABRAS_VACIAS = new Set("a al como con de del el en es la las lo los me mi mis para por que quiero se su un una y yo puedo hago hacer".split(" "));
+const perfil = id=>PERFILES.find(p=>p.id===id);
+const guia = ruta=>GUIAS.find(g=>g.perfil+"/"+g.id===ruta);
+const duracion = s=>s<60?`${s} s`:`${Math.floor(s/60)} min${s%60?` ${s%60} s`:""}`;
+
+function buscar(texto){
+  const palabras = norm(texto).split(/[^a-z0-9-]+/).filter(w=>w && !PALABRAS_VACIAS.has(w))
+    .map(w=>w.length>5?w.slice(0,5):w);          // "invitar", "invitado" e "invito" comparten raíz
+  if(!palabras.length) return [];
+  return GUIAS.map(g=>{
+    const fuerte = norm(g.pregunta+" "+g.claves);
+    const todo = norm([fuerte,perfil(g.perfil).nombre,...g.pasos.map(p=>p.t+" "+p.d+" "+(p.v||""))].join(" "));
+    if(!palabras.every(w=>todo.includes(w))) return null;
+    return {g,puntos:palabras.filter(w=>fuerte.includes(w)).length*10 + palabras.filter(w=>norm(g.pregunta).includes(w)).length};
+  }).filter(Boolean).sort((a,b)=>b.puntos-a.puntos)
+    .filter((x,_,l)=>l[0].puntos===0 || x.puntos>0)   // si hay guías sobre el tema, no mostrar las que solo lo mencionan
+    .map(x=>x.g);
+}
+const icono = p=>`<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">${p.icono}</svg></span>`;
+const enlaceGuia = (g,conPerfil)=>`<li><a class="card" href="#/${g.perfil}/${g.id}">${conPerfil?icono(perfil(g.perfil)):""}<div><strong>${esc(g.pregunta)}</strong>${conPerfil?`<span class="sub">${esc(perfil(g.perfil).nombre)}</span>`:""}</div></a></li>`;
+
+function vistaInicio(){
+  return `<h1 tabindex="-1">¿Quién eres?</h1><p class="lead">Toca tu opción y te mostramos los pasos.</p>
+  <ul class="list profiles">${PERFILES.map(p=>`<li><a class="card" href="#/${p.id}">${icono(p)}<div><strong>${esc(p.nombre)}</strong><span class="sub">${esc(p.frase)}</span></div></a></li>`).join("")}</ul>`;
+}
+function vistaPerfil(p){
+  const propias = GUIAS.filter(g=>g.perfil===p.id);
+  return `<a class="back" href="#/">‹ Cambiar quién soy</a><h1 tabindex="-1">${icono(p)}${esc(p.nombre)}</h1><p class="lead">¿Qué necesitas hacer?</p>
+  <ul class="list">${propias.filter(g=>!g.grupo).map(g=>enlaceGuia(g)).join("")}</ul>
+  ${propias.some(g=>g.grupo)?`<h2 class="group">Para consultar</h2><ul class="list">${propias.filter(g=>g.grupo).map(g=>enlaceGuia(g)).join("")}</ul>`:""}`;
+}
+function vistaGuia(g){
+  const p = perfil(g.perfil);
+  const lista = g.grupo ? "Elige lo que quieres consultar." : `Sigue estos ${g.pasos.length} pasos en orden.`;
+  return `<a class="back" href="#/${p.id}">‹ ${esc(p.nombre)}</a><h1 tabindex="-1">${esc(g.pregunta)}</h1><p class="lead">${lista}</p>
+  <ol class="steps">${g.pasos.map((s,i)=>{
+    const v = s.v && VIDEOS[s.v];
+    const repetido = s.v && g.pasos.slice(0,i).some(a=>a.v===s.v);
+    return `<li class="step"><span class="num" aria-hidden="true">${i+1}</span><span class="sr">Paso ${i+1}</span><h2>${esc(s.t)}</h2><p>${esc(s.d).replace(/\.com(?=\/)/g,".com<wbr>")}</p>
+    ${v?`<a class="video" href="${esc(v.url)}" target="_blank" rel="noopener">▶ Ver video <small>${s.v} · ${duracion(v.seg)}</small></a>`:""}
+    ${v&&repetido?`<p class="hint">Es el mismo video de un paso anterior.</p>`:""}</li>`;
+  }).join("")}</ol>
+  <section class="next"><h2>¿Qué sigue?</h2><ul class="list">${g.sigue.map(([r,texto])=>`<li><a class="card" href="#/${r}">${icono(perfil(guia(r).perfil))}<div><strong>${esc(texto)}</strong><span class="sub">${esc(perfil(guia(r).perfil).nombre)}</span></div></a></li>`).join("")}
+  <li><a class="card" href="#/${p.id}"><strong>Ver todo lo de ${esc(p.nombre)}</strong></a></li></ul></section>`;
+}
+function vistaBusqueda(texto){
+  const r = buscar(texto);
+  return `<h1 tabindex="-1">Resultados</h1><p class="lead" role="status">${r.length===1?"1 guía":r.length+" guías"} para «${esc(texto)}»</p>
+  ${r.length?`<ul class="list">${r.map(g=>enlaceGuia(g,true)).join("")}</ul>`:`<div class="empty">No encontramos esa guía. Prueba con una palabra como «invitar», «contraseña» o «boleta». <br><a class="back" href="#/" data-limpiar>Elegir quién soy</a></div>`}`;
+}
+function pintar(mover){
+  const texto = $("#q").value.trim();
+  const [pid,gid] = location.hash.replace(/^#\/?/,"").split("/");
+  const g = gid && guia(pid+"/"+gid), p = perfil(pid);
+  $("#contenido").innerHTML = texto ? vistaBusqueda(texto) : g ? vistaGuia(g) : p ? vistaPerfil(p) : vistaInicio();
+  document.title = (!texto && (g?g.pregunta:p?p.nombre:"")) ? `${g?g.pregunta:p.nombre} · Feria MIA 2026` : "Guías de la Feria MIA 2026";
+  if(mover){ window.scrollTo(0,0); $("#contenido h1").focus({preventScroll:true}); }
+}
+$("#q").addEventListener("input",()=>pintar(false));
+$("#contenido").addEventListener("click",e=>{
+  const a = e.target.closest("a[href^='#']");
+  if(!a) return;
+  $("#q").value = "";
+  if(a.getAttribute("href")===(location.hash||"#/")) pintar(true);
+});
+$("#skip").addEventListener("click",e=>{e.preventDefault();$("#contenido").focus()});
+$(".brand").addEventListener("click",()=>{$("#q").value="";pintar(true)});
+window.addEventListener("hashchange",()=>{$("#q").value="";pintar(true)});
+pintar(false);
+</script>
+</body>
+</html>
